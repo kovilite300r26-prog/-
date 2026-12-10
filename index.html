@@ -2155,7 +2155,7 @@ if(!TG){const b=document.getElementById('tksh');if(b)b.onclick=()=>{if(curT)shar
 /* ===== сервер нагадувань (Cloudflare Worker) ===== */
 const SRVK='todo-srv',SYSK='todo-sync-srv';
 let srvState='',srvErr='',srvPend=false,srvT=0;
-const srvUrl=()=>{let u='';try{u=localStorage.getItem(SRVK)||''}catch(e){}if(!u){try{u=(window.ZV_CFG&&window.ZV_CFG.server)||''}catch(e){}}return String(u).replace(/\/+$/,'')};
+const srvUrl=()=>{let u='';try{u=localStorage.getItem(SRVK)||''}catch(e){}if(!u){try{u=(window.ZV_CFG&&window.ZV_CFG.server)||'https://zavdannia-bot.ua-app.workers.dev'}catch(e){}}return String(u).replace(/\/+$/,'')};
 const getSYs=()=>{try{return Object.assign({ts:0,hash:'',last:0},JSON.parse(localStorage.getItem(SYSK)||'{}'))}catch(e){return{ts:0,hash:'',last:0}}};
 const setSYs=o=>{try{localStorage.setItem(SYSK,JSON.stringify(Object.assign(getSYs(),o)))}catch(e){}};
 const srvSettings=()=>({rem:!!SET.srem,roff:+SET.sroff||0,rday:SET.srday||'09:00',dig:!!SET.sdig,morning:SET.sdtime||'08:00',hrem:!!SET.shrem,evening:SET.shtime||'20:00'});
